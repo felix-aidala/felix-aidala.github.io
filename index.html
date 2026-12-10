@@ -3,7 +3,15 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Felix Aidala</title>
+    <title>Felix Aidala | Economist</title>
+    <meta name="description" content="Felix Aidala is an economist at Indeed Hiring Lab and an Economic Advisor at Cardinal40, writing about macroeconomic policy, labor markets, and AI.">
+    <link rel="canonical" href="https://felix-aidala.com/">
+    <meta property="og:type" content="profile">
+    <meta property="og:title" content="Felix Aidala | Economist">
+    <meta property="og:description" content="Felix Aidala is an economist at Indeed Hiring Lab and an Economic Advisor at Cardinal40, writing about macroeconomic policy, labor markets, and AI.">
+    <meta property="og:url" content="https://felix-aidala.com/">
+    <meta property="og:image" content="https://felix-aidala.com/headshot.jpg">
+    <meta name="twitter:card" content="summary">
     <link rel="stylesheet" href="styles.css?v=2">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -72,7 +80,6 @@
                     <button class="tab active" data-tab="writing">Public Writing</button>
                     <button class="tab" data-tab="academic">Academic Research</button>
                     <button class="tab" data-tab="media">Media</button>
-                    <button class="tab" data-tab="contact">Contact</button>
                 </div>
             </div>
 
@@ -98,6 +105,18 @@
                 <!-- Monetary Policy Section -->
                 <section id="monetary-policy">
                     <h2>Monetary Policy</h2>
+
+                    <div class="publication">
+                        <a href="https://hiringlab.indeed.com/2026/12/09/december-2026-fomc-reaction/" class="pub-title" target="_blank" rel="noopener">December 2026 FOMC Reaction: A Long Road Back to Price Stability</a>
+                        <p class="authors">with L. Ullrich</p>
+                        <p class="venue">Indeed Hiring Lab, December 2026</p>
+                    </div>
+
+                    <div class="publication">
+                        <a href="https://hiringlab.indeed.com/2026/10/28/october-2026-fomc-reaction-a-waiting-game/" class="pub-title" target="_blank" rel="noopener">October 2026 FOMC Reaction: A Waiting Game</a>
+                        <p class="authors">with A. Woessner</p>
+                        <p class="venue">Indeed Hiring Lab, October 2026</p>
+                    </div>
 
                     <div class="publication">
                         <a href="https://hiringlab.indeed.com/2026/09/16/september-2026-fomc-reaction-walking-a-fine-line/" class="pub-title" target="_blank" rel="noopener">September 2026 FOMC Reaction: Walking a Fine Line</a>
@@ -267,6 +286,11 @@
                     <h3>Labor Markets</h3>
 
                     <div class="publication">
+                        <a href="https://fortune.com/2026/12/06/k-shaped-economy-fatigue-cdc-rich-poor-exhausted/" class="pub-title" target="_blank" rel="noopener">The K-shaped economy now has an exhaustion gap, and young Americans are on the losing end</a>
+                        <p class="venue">Fortune, December 2026</p>
+                    </div>
+
+                    <div class="publication">
                         <a href="https://www.forbes.com/sites/courtney-connley-hampton/2026/05/26/how-employers-and-workers-can-prevent-an-unemployment-crisis/" class="pub-title" target="_blank" rel="noopener">How Employers and Workers Can Prevent an Unemployment Crisis</a>
                         <p class="venue">Forbes, May 2026</p>
                     </div>
@@ -305,29 +329,6 @@
                 </section>
             </div>
 
-            <div class="panel" id="contact">
-                <section id="contact-form-section">
-                    <h2>Contact</h2>
-
-                    <form id="contact-form" class="contact-form" action="https://formspree.io/f/xdeanvgo" method="POST">
-                        <label for="contact-name">Name</label>
-                        <input type="text" id="contact-name" name="name" autocomplete="name" required>
-
-                        <label for="contact-email">Email</label>
-                        <input type="email" id="contact-email" name="email" autocomplete="email" required>
-
-                        <label for="contact-message">Message</label>
-                        <textarea id="contact-message" name="message" rows="6" required></textarea>
-
-                        <!-- Spam honeypot -->
-                        <input type="text" name="_gotcha" class="honeypot" tabindex="-1" autocomplete="off" aria-hidden="true">
-
-                        <button type="submit">Send Message</button>
-                        <p class="form-status" role="status" aria-live="polite"></p>
-                    </form>
-                </section>
-            </div>
-
         </main>
     </div>
 
@@ -343,33 +344,6 @@
                 tab.classList.add('active');
                 document.getElementById(tab.dataset.tab).classList.add('active');
             });
-        });
-
-        // Contact form submission
-        const contactForm = document.getElementById('contact-form');
-        const formStatus = contactForm.querySelector('.form-status');
-        contactForm.addEventListener('submit', async (e) => {
-            e.preventDefault();
-            const button = contactForm.querySelector('button');
-            button.disabled = true;
-            formStatus.className = 'form-status';
-            formStatus.textContent = 'Sending...';
-            try {
-                const response = await fetch(contactForm.action, {
-                    method: 'POST',
-                    body: new FormData(contactForm),
-                    headers: { 'Accept': 'application/json' }
-                });
-                if (!response.ok) throw new Error();
-                contactForm.reset();
-                formStatus.classList.add('success');
-                formStatus.textContent = 'Thanks! Your message has been sent.';
-            } catch {
-                formStatus.classList.add('error');
-                formStatus.textContent = 'Something went wrong. Please try again or email me directly.';
-            } finally {
-                button.disabled = false;
-            }
         });
     </script>
 </body>
